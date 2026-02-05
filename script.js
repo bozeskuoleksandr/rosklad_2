@@ -257,6 +257,7 @@ document.addEventListener("DOMContentLoaded", () => {
                </div>
 
                <div class="lesson-edit" style="display:none;">
+			        <input type="text" class="edit-subject" value="${lesson.subject}" placeholder="Предмет">
                     <input type="text" class="edit-time" value="${lesson.time}">
                     <input type="url" class="edit-url" value="${lesson.url || ''}" placeholder="Посилання">
                 </div>
@@ -281,12 +282,13 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             saveBtn.onclick = async () => {
+				const newSubject = lessonDiv.querySelector(".edit-subject").value.trim();
                 const newTime = lessonDiv.querySelector(".edit-time").value.trim();
                 const newUrl = lessonDiv.querySelector(".edit-url").value.trim();
 
                 const { error } = await supabaseClient
                     .from("lessons")
-                    .update({ time: newTime, url: newUrl || null })
+                    .update({ time: newTime, subject: newSubject, url: newUrl || null })
                     .eq("id", lesson.id);
 
         if (error) {
@@ -400,5 +402,6 @@ document.addEventListener("DOMContentLoaded", () => {
   
 
 });
+
 
 
