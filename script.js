@@ -98,6 +98,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 return "now";
             }
 
+			// 🟡 За 5 хвилин до початку уроку (наприклад, старт 08:30, почне показувати з 08:25)
+            if (currentMinutes >= (startMinutes - 5) && currentMinutes < startMinutes) {
+                return "upcoming";
+            }
+
             return "";
         }
 
@@ -129,6 +134,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 let statusLabel = "";
                 if (status === "now") {
                     statusLabel = `<span class="lesson-status now">● Йде зараз</span>`;
+				} else if (status === "upcoming") {
+                    statusLabel = `<span class="lesson-status upcoming">● Скоро почнеться</span>`;
                 } else if (status === "break") {
                     statusLabel = `<span class="lesson-status break">Перерва</span>`;
                 }
@@ -402,6 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
 
 });
+
 
 
 
