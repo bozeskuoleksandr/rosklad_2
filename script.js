@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 		
 		// 1. Визначаємо правильний порядок днів
-        const dayOrder = ["Понеділок", "Вівторок", "Середа", "Четвер", "Пятниця"];
+        const dayOrder = ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця"];
 
         // Групуємо уроки по днях
         const days = {};
@@ -409,6 +409,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
 
 });
+
 
 
 
