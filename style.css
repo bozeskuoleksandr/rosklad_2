@@ -423,3 +423,10 @@ input::placeholder {
     border-left: 4px solid #4CAF50;
     background: #f1fff3;
 }
+
+
+
+.lesson-status.upcoming {
+    color: #ff9800; /* Помаранчевий */
+}
+
